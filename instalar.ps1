@@ -39,6 +39,9 @@ foreach ($lnk in "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Anti Duplo 
     $atalho.TargetPath = $exe; $atalho.IconLocation = "$exe,0"; $atalho.Description = 'Bloqueia cliques duplos falsos do mouse'; $atalho.Save()
 }
 Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name AntiDuploClique -Value "`"$exe`" --bandeja"
+# Windows 11 só abre na inicialização o que estiver aprovado aqui (o botão em Configurações > Aplicativos > Inicialização).
+New-Item -Force 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run' | Out-Null
+Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run' -Name AntiDuploClique -Type Binary -Value ([byte[]](2,0,0,0,0,0,0,0,0,0,0,0))
 
 Start-Process $exe
 "Instalado em $destino"
