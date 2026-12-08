@@ -2,7 +2,7 @@
 
 Bloqueia os cliques duplos falsos de mouses com o botão gasto: quando você clica uma vez e o computador recebe dois cliques.
 
-Funciona com qualquer mouse (com fio, 2.4G ou Bluetooth), de qualquer marca, porque age no Windows, não no mouse.
+Funciona com qualquer mouse (com fio, 2.4G ou Bluetooth), de qualquer marca, porque age no Windows, não no mouse. Testado com um Attack Shark X5 com o botão esquerdo falhando.
 
 - Ignora um novo clique do mesmo botão que chega logo depois de soltá-lo (30 a 100 ms, padrão 60 ms). Esse é o "repique" de uma chave gasta, rápido demais para ser um clique de verdade.
 - O seu duplo clique normal leva mais de 100 ms entre os cliques, então continua funcionando.
